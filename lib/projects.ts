@@ -1,4 +1,4 @@
-interface Project{
+export interface Project {
     slug: string;
     title: string;
     description: string;
@@ -17,6 +17,34 @@ interface Project{
 // my projects actual data
 
 export const projects : Project[] = [
+    {
+        slug: "chainalyse",
+        title: "Chainalyse",
+        description: "A platform that converts your onchain wallet activity into a financial reputation.",
+        fullDescription:"",
+        type: "web app",
+        codeLink: "https://github.com/jeffIshmael/wallet-profile",
+        demoLink: "https://youtu.be/7WC3lD5dDj4",
+        webLink: "https://chainalyse.xyz/",
+        techStack: ["NextJs", "Blockchain", "X402", "ERC-8004", "Langchain"],
+        category: "AI",
+        imageUrl: "https://chainalyse.xyz/logo_dark.png",
+        gallery: [],
+    },
+    {
+        slug: "crack-my-code",
+        title: "Crack My Code",
+        description: "A game where you crack opponent's code with the help of wordle-like hints.",
+        fullDescription:"",
+        type: "web app",
+        codeLink: "https://github.com/jeffIshmael/crack-my-code",
+        demoLink: "",
+        webLink: "https://crackmycode.xyz/",
+        techStack: ["NextJs", "Blockchain"],
+        category: "Gaming",
+        imageUrl: "https://crackmycode.xyz/logo.png",
+        gallery: [],
+    },
     {
         slug: "chamapay",
         title: "Chamapay",
@@ -57,19 +85,6 @@ export const projects : Project[] = [
         techStack:["NextJs", "Blockchain", "Telegram bot", "AI"],
         category: "Fintech",
         imageUrl: "https://onramp-txt.vercel.app/logo.png",
-        gallery: [],
-    },{
-        slug: "circle-pool",
-        title: "Circle Pool",
-        description: "A social web app that brings the traditional rotating savings model online",
-        fullDescription: "CirclePool brings the traditional rotating savings model online, but with a powerful twist: a portion of each payout (set by the circle creator) stays in the group fund, creating a growing reserve that enables micro-loans and sustainable wealth building for your community.",
-        type: "web app",
-        codeLink: "https://github.com/jeffIshmael/circlePool",
-        demoLink: "",
-        webLink: "https://circle-pool.vercel.app",
-        techStack: ["NextJs", "Blockchain", "Stablecoin"],
-        category: "Fintech",
-        imageUrl: "https://circle-pool.vercel.app/images/circleLogo.png",
         gallery: [],
     },
     {

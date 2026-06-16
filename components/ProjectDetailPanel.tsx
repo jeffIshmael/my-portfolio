@@ -111,7 +111,6 @@ export function ProjectDetailPanel({
   const masonryItems = project.gallery.map((img, index) => ({
     id: `${project.slug}-${index}`,
     img,
-    height: 280 + (index % 3) * 120,
   }))
 
   useEffect(() => {

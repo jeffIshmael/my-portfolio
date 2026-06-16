@@ -934,6 +934,12 @@ body::before {
 
 .project-panel-content {
   padding: 28px 28px 32px;
+  border-top: 3px solid var(--panel-accent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--panel-accent) 8%, var(--bg)) 0%,
+    var(--bg) 100px
+  );
 }
 
 .project-panel-title {
@@ -1073,6 +1079,7 @@ body::before {
   font-size: 0.9375rem;
   line-height: 1.75;
   color: var(--text-muted);
+  white-space: pre-line;
 }
 
 .project-panel-empty {
@@ -1120,31 +1127,35 @@ body::before {
 }
 
 .gallery-masonry {
-  position: relative;
-  width: 100%;
+  columns: 2;
+  column-gap: 12px;
 }
 
 .gallery-masonry-item {
-  position: absolute;
-  top: 0;
-  left: 0;
+  break-inside: avoid;
+  margin-bottom: 12px;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border);
-  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.45);
-  cursor: zoom-in;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  background: var(--bg-elevated);
 }
 
 .gallery-masonry-item img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
   transition: transform 0.35s ease;
 }
 
 .gallery-masonry-item:hover img {
-  transform: scale(1.03);
+  transform: scale(1.02);
+}
+
+@media (max-width: 400px) {
+  .gallery-masonry {
+    columns: 1;
+  }
 }
 
 .project-panel-nav {

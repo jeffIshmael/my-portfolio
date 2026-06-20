@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Project } from '@/lib/projects'
 import { Masonry } from '@/components/Masonry'
+import { GalleryLightbox } from '@/components/GalleryLightbox'
 
 interface ProjectDetailPanelProps {
   project: Project
@@ -103,6 +104,7 @@ export function ProjectDetailPanel({
   hasNext,
 }: ProjectDetailPanelProps) {
   const [activeTab, setActiveTab] = useState<PanelTab>('about')
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
   const categoryKey = project.category.toLowerCase().replace(/\s+/g, '-')
   const embedUrl = getVideoEmbedUrl(project.demoLink)
   const directVideo = isDirectVideo(project.demoLink)
@@ -115,17 +117,31 @@ export function ProjectDetailPanel({
 
   useEffect(() => {
     setActiveTab('about')
+    setLightboxIndex(null)
   }, [project.slug])
 
   useEffect(() => {
+    setLightboxIndex(null)
+  }, [activeTab])
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (lightboxIndex !== null) {
+        if (e.key === 'Escape') setLightboxIndex(null)
+        if (e.key === 'ArrowLeft' && lightboxIndex > 0) setLightboxIndex(lightboxIndex - 1)
+        if (e.key === 'ArrowRight' && lightboxIndex < project.gallery.length - 1) {
+          setLightboxIndex(lightboxIndex + 1)
+        }
+        return
+      }
+
       if (e.key === 'Escape') onClose()
       if (e.key === 'ArrowLeft' && hasPrev) onPrev()
       if (e.key === 'ArrowRight' && hasNext) onNext()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [onClose, onPrev, onNext, hasPrev, hasNext])
+  }, [onClose, onPrev, onNext, hasPrev, hasNext, lightboxIndex, project.gallery.length])
 
   const tabs = [
     { id: 'about' as const, label: 'About', emoji: '📝' },
@@ -244,7 +260,7 @@ export function ProjectDetailPanel({
               {activeTab === 'gallery' && (
                 <div className="project-panel-gallery">
                   {masonryItems.length > 0 ? (
-                    <Masonry items={masonryItems} />
+                    <Masonry items={masonryItems} onImageClick={setLightboxIndex} />
                   ) : (
                     <p className="project-panel-empty">No gallery images yet.</p>
                   )}
@@ -263,6 +279,19 @@ export function ProjectDetailPanel({
           </button>
         </div>
       </aside>
+
+      {lightboxIndex !== null && project.gallery.length > 0 && (
+        <GalleryLightbox
+          images={project.gallery}
+          index={lightboxIndex}
+          alt={project.title}
+          onClose={() => setLightboxIndex(null)}
+          onPrev={() => setLightboxIndex((i) => (i !== null ? i - 1 : null))}
+          onNext={() => setLightboxIndex((i) => (i !== null ? i + 1 : null))}
+          hasPrev={lightboxIndex > 0}
+          hasNext={lightboxIndex < project.gallery.length - 1}
+        />
+      )}
     </div>
   )
 }

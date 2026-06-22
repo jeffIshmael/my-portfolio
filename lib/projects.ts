@@ -77,10 +77,10 @@ export const projects: Project[] = [
     type: "mobile app",
     codeLink: "https://github.com/jeffIshmael/ChamaPay-App",
     demoLink: "",
-    webLink: "https://chamapay-minipay.vercel.app/",
+    webLink: "https://chamapay-website.vercel.app/",
     techStack: ["react native", "Blockchain"],
     category: "Fintech",
-    imageUrl: "https://chamapay-minipay.vercel.app/logo.png",
+    imageUrl: "https://chamapay-website.vercel.app/images/logo.png",
     gallery: [
       "https://chamapay-minipay.vercel.app/1.jpeg",
       "https://chamapay-minipay.vercel.app/2.jpeg",
